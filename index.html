@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi ASJ Kelas 11: Remote Server (SSH)</title>
+    <style>
+        /* CSS untuk Styling dan Tata Letak Materi Pembelajaran */
+        body {
+            font-family: 'Tahoma', Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #e6e0ff; /* UNGU PASTEL */
+            color: #2c3e50;
+        }
+        .container {
+            width: 95%;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        header {
+            background-color: #9b59b6; /* Ungu sedang untuk header */
+            color: white;
+            padding: 25px;
+            border-radius: 8px 8px 0 0;
+            text-align: center;
+        }
+        .author {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #d8c3e0;
+            margin-top: 5px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        h2 {
+            color: #8e44ad; /* Ungu gelap */
+            border-bottom: 3px solid #9b59b6;
+            padding-bottom: 8px;
+            margin-top: 35px;
+        }
+        h3 {
+            color: #27ae60; /* Hijau untuk sub-judul */
+            margin-top: 25px;
+        }
+        .code-block {
+            background-color: #333;
+            color: #f1c40f; /* Kuning/emas untuk kontras kode */
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 15px 0;
+        }
+        ul, ol {
+            line-height: 1.7;
+            margin-left: 25px;
+        }
+        strong {
+            color: #c0392b; 
+        }
+        .info-box {
+            border-left: 5px solid #f39c12; 
+            background-color: #fcf8e3;
+            padding: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        /* Styling Khusus untuk Soal Ujian */
+        .quiz-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #f8f8ff; 
+            border: 2px dashed #9b59b6;
+            border-radius: 10px;
+        }
+        .question {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>REMOTE SERVER (SSH)</h1>
+            <p>Secure Shell Protocol - Administrasi Sistem Jaringan Kelas XI</p>
+            <div class="author">Karya: Disa Oktavia (TKJ 2)</div>
+        </header>
+
+        <section id="pengertian">
+            <h2>1. Konsep Dasar Remote Server (SSH)</h2>
+            <p><strong>SSH (Secure Shell)</strong> adalah protokol jaringan kriptografi yang digunakan untuk menjalankan perintah pada mesin jaringan dari jarak jauh (*remote*) secara aman. Ini adalah pengganti dari protokol lama (Telnet) yang tidak aman.</p>
+            
+            <h3>Keunggulan SSH:</h3>
+            <ul>
+                <li><strong>Enkripsi Data:</strong> Semua komunikasi (username, password, dan perintah) dienkripsi.</li>
+                <li><strong>Manajemen Jarak Jauh:</strong> Memungkinkan administrator mengelola server tanpa harus berada di dekat server fisik.</li>
+                <li><strong>Standar Port:</strong> Secara *default* menggunakan **Port 22/TCP**.</li>
+            </ul>
+        </section>
+
+        <section id="instalasi-konfigurasi">
+            <h2>2. Instalasi dan Konfigurasi Dasar (Debian)</h2>
+            
+            <p>Untuk menjalankan SSH, server harus menginstal paket SSH Server dan klien harus memiliki perangkat lunak klien (seperti PuTTY, Terminal Linux/Mac, atau Command Prompt Windows 10+).</p>
+
+            <h3>Langkah 1: Instalasi OpenSSH Server</h3>
+            <p>Gunakan perintah berikut di server Debian:</p>
+            <div class="code-block">
+                sudo apt update<br>
+                sudo apt install openssh-server
+            </div>
+
+            <h3>Langkah 2: Verifikasi Status Layanan</h3>
+            <p>Pastikan layanan SSH sudah berjalan:</p>
+            <div class="code-block">
+                sudo systemctl status ssh
+            </div>
+            <p>Pastikan statusnya menunjukkan **"active (running)"**.</p>
+            
+            <h3>Langkah 3: Konfigurasi Keamanan (Opsional)</h3>
+            <p>Untuk keamanan, administrator sering mengubah port default SSH dari 22 menjadi nomor lain (misalnya 2222).</p>
+            <div class="code-block">
+                sudo nano /etc/ssh/sshd_config
+            </div>
+            <p>Cari baris <code>#Port 22</code>, hilangkan tanda pagar (#), dan ubah angka 22 menjadi port baru.</p>
+        </section>
+
+        <section id="penggunaan">
+            <h2>3. Penggunaan dan Pengujian</h2>
+
+            <h3>Langkah 1: Restart Layanan</h3>
+            <div class="code-block">
+                sudo systemctl restart ssh
+            </div>
+
+            <h3>Langkah 2: Perintah Koneksi dari Klien</h3>
+            <p>Dari komputer klien, gunakan perintah koneksi dengan format: <code>ssh user@ip_server -p port_ssh</code></p>
+            <div class="code-block">
+                ssh namauser@192.168.10.1 -p 2222
+            </div>
+            <p>Masukkan *password* user server saat diminta. Jika berhasil, Anda akan masuk ke *terminal* server secara remote.</p>
+        </section>
+
+        <section id="ujian" class="quiz-section">
+            <h2>4. 🧠 Ujian Pemahaman Remote Server</h2>
+            <p>Pilih satu jawaban yang paling tepat untuk setiap pertanyaan.</p>
+
+            <form>
+                <div class="question">1. Protokol yang TIDAK direkomendasikan untuk administrasi jarak jauh karena tidak mengenkripsi data adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> A. SSH</label>
+                    <label><input type="radio" name="q1" value="b"> B. HTTPS</label>
+                    <label><input type="radio" name="q1" value="c"> C. Telnet</label>
+                    <label><input type="radio" name="q1" value="d"> D. FTP</label>
+                </div>
+
+                <hr>
+
+                <div class="question">2. Secara *default*, SSH Server menggunakan port...</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> A. 80</label>
+                    <label><input type="radio" name="q2" value="b"> B. 21</label>
+                    <label><input type="radio" name="q2" value="c"> C. 22</label>
+                    <label><input type="radio" name="q2" value="d"> D. 23</label>
+                </div>
+
+                <hr>
+
+                <div class="question">3. File konfigurasi utama yang harus diedit untuk mengubah port SSH di Debian adalah...</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="a"> A. /etc/network/interfaces</label>
+                    <label><input type="radio" name="q3" value="b"> B. /etc/ssh/sshd_config</label>
+                    <label><input type="radio" name="q3" value="c"> C. /etc/bind/named.conf.local</label>
+                    <label><input type="radio" name="q3" value="d"> D. /etc/default/ssh</label>
+                </div>
+            </form>
+        </section>
+        <footer>
+            <p>&copy; 2025 Materi Pembelajaran ASJ TKJ. Kuasai server dari mana saja!</p>
+        </footer>
+    </div>
+
+</body>
+</html>
